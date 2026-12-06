@@ -35,7 +35,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Are there any usage limits on free translation or audio downloads?',
-    a: 'Yes, we disclose all third-party limits honestly. Translation uses the free public MyMemory API (up to 5,000 characters per request, subject to an anonymous daily quota of ~5,000 characters per IP). Downloadable MP3/WAV audio generation supports up to 12,000 characters per download request so the free public server stays responsive for everyone.',
+    a: 'Yes, we disclose all third-party limits honestly. Translation uses the free public MyMemory API (up to 5,000 characters per request, subject to an anonymous daily quota of ~5,000 characters per IP). Downloadable MP3/WAV audio generation supports up to 25,000 characters per page download request so the free public server stays responsive for everyone.',
   },
   {
     q: 'Are my uploaded PDF, Word, or image files saved on your servers?',
@@ -251,18 +251,18 @@ export const WebsiteSections: React.FC<WebsiteSectionsProps> = ({
               </li>
               <li className="border-b border-slate-200 pb-5 dark:border-slate-800">
                 <h3 className="text-base font-semibold text-slate-900 dark:text-white">
-                  02. Review, Correct, or Translate Text
+                  02. Auto-Correct OCR, Edit, or Translate
                 </h3>
                 <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-                  The reader automatically detects your document&apos;s Indian script. Edit any OCR typos directly, or translate between Marathi, Hindi, English, and other supported Indian languages.
+                  The reader detects your document&apos;s Indian script automatically. Use Auto Correct Page Text to clean scanned OCR spacing and spelling while keeping names, numbers, and dates intact, or translate between supported Indian languages.
                 </p>
               </li>
               <li className="border-b border-slate-200 pb-5 dark:border-slate-800">
                 <h3 className="text-base font-semibold text-slate-900 dark:text-white">
-                  03. Listen with Live Highlighting
+                  03. Listen Continuously Like an Audiobook
                 </h3>
                 <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-                  Choose Browser Voice or free Neural Stream, set your comfortable speed from 0.5x to 2.0x, and follow along with paragraph-by-paragraph and word highlighting.
+                  Click Play Complete Page to read every paragraph on the selected page automatically with natural pauses, live word highlighting, speed control from 0.5x to 2.0x, and Pause/Resume support.
                 </p>
               </li>
               <li>

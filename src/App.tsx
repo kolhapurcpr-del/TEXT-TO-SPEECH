@@ -13,6 +13,9 @@ export default function App() {
   const [browserVoices, setBrowserVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [serverVoices, setServerVoices] = useState<ServerVoice[]>([]);
   const [supportedExportFormats, setSupportedExportFormats] = useState<('mp3' | 'wav')[]>(['mp3']);
+  const [supportedTranslationCodes, setSupportedTranslationCodes] = useState<string[]>([
+    'hi', 'mr', 'bn', 'gu', 'pa', 'ta', 'te', 'kn', 'ml', 'or', 'as', 'ur', 'sa', 'ne', 'sd', 'en',
+  ]);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [heroImgError, setHeroImgError] = useState<boolean>(false);
   const [sampleSignal, setSampleSignal] = useState<{ code: string; ts: number } | null>(null);
@@ -45,14 +48,25 @@ export default function App() {
     };
   }, []);
 
-  // Discover real server-side audio voices & WAV capability
+  // Discover real server-side audio voices, WAV capability & supported translation languages
   useEffect(() => {
     fetch('/api/tts/voices')
       .then((res) => (res.ok ? res.json() : null))
-      .then((data: { voices?: ServerVoice[]; formats?: ('mp3' | 'wav')[] } | null) => {
-        if (data?.voices) setServerVoices(data.voices);
-        if (data?.formats) setSupportedExportFormats(data.formats);
-      })
+      .then(
+        (
+          data: {
+            voices?: ServerVoice[];
+            formats?: ('mp3' | 'wav')[];
+            supportedTranslationCodes?: string[];
+          } | null
+        ) => {
+          if (data?.voices) setServerVoices(data.voices);
+          if (data?.formats) setSupportedExportFormats(data.formats);
+          if (data?.supportedTranslationCodes?.length) {
+            setSupportedTranslationCodes(data.supportedTranslationCodes);
+          }
+        }
+      )
       .catch(() => {
         // Fallback silently if offline
       });
@@ -231,6 +245,7 @@ export default function App() {
           browserVoices={browserVoices}
           serverVoices={serverVoices}
           supportedExportFormats={supportedExportFormats}
+          supportedTranslationCodes={supportedTranslationCodes}
           darkMode={darkMode}
           onToggleDarkMode={() => setDarkMode((prev) => !prev)}
           easyReading={easyReading}
