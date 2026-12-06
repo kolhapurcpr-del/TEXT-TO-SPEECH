@@ -1,0 +1,6 @@
+{
+  "name": "TEXT TO SPEECH",
+  "description": "Every Document. Every Indian Language. Every Voice. Free multilingual document reader, OCR, translation, and text-to-speech website.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
